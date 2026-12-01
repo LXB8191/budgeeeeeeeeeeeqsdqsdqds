@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04131f">
+<meta name="color-scheme" content="dark">
+<title>Budgetrip : ton voyage, au prix que tu fixes</title>
+<meta name="description" content="Choisis ta destination, fixe ton budget : Budgetrip chiffre tout ton voyage, jour par jour. Aperçu gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04131f;--bg2:#08273a;--teal:#2fe0d0;--coral:#ff6b4a;--mango:#ffb347;--text:#eafcf8;--mute:#8fb3b8;--line:rgba(120,230,220,.2);--glass:rgba(6,32,46,.66)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mango);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:clamp(72px,10vw,140px) 0}
+h2{font-size:clamp(32px,5vw,56px);max-width:17ch}
+.lead{color:var(--mute);font-size:18px;max-width:54ch;margin-top:18px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(180deg,rgba(4,19,31,.85),rgba(4,19,31,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;color:var(--mango)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.link{text-decoration:none;font-weight:700;font-size:15px;color:var(--mute);padding:10px 14px}
+.link:hover{color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px Manrope,sans-serif;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:15px 26px;cursor:pointer;background:linear-gradient(180deg,#ff8460,#e84a2a);box-shadow:0 12px 40px rgba(255,107,74,.5),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(255,107,74,.65),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:active{transform:translateY(1px)}
+.btn.sm{padding:10px 18px;font-size:14px;border-radius:12px}
+.btn.full{width:100%}
+.btn.ghost{background:rgba(255,255,255,.06);box-shadow:none;border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
+
+/* Hero : ciel de coucher de soleil, avion, palmiers */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 90px;overflow:hidden;background:radial-gradient(70% 45% at 50% 100%,rgba(255,107,74,.6),transparent 72%),radial-gradient(45% 40% at 85% 8%,rgba(47,224,208,.28),transparent 70%),linear-gradient(180deg,#04131f 0%,#073443 52%,#0d5560 78%,#123b46 100%)}
+.sun{position:absolute;left:50%;bottom:9%;width:min(52vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.95) 0 28%,rgba(255,140,80,.5) 45%,transparent 70%);filter:blur(4px);pointer-events:none}
+.sea{position:absolute;left:0;right:0;bottom:0;height:17%;background:repeating-linear-gradient(180deg,rgba(255,170,100,.0) 0 7px,rgba(255,170,100,.07) 7px 9px),linear-gradient(180deg,rgba(255,130,80,.3),#04131f 92%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.palm{position:absolute;bottom:-12px;height:58%;fill:#021016;pointer-events:none;z-index:1}
+.palm.l{left:-30px}.palm.r{right:-40px;height:46%;transform:scaleX(-1)}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:44px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,88px)}
+.hero h1 span{display:block;margin-top:.1em;background:linear-gradient(90deg,#ffd27a,#ff7a52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(17px,2vw,21px);color:#bfe0e0}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.checks{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--mute);font-weight:700}
+.checks b{color:var(--teal)}
+
+/* Planificateur */
+.plan{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);max-width:460px;width:100%;justify-self:center}
+.plan h3{font-size:20px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.plan h3 small{font:700 12px Manrope,sans-serif;color:var(--mute)}
+.f{display:grid;gap:12px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:5px}
+select,input[type=number],input[type=email]{width:100%;font:700 16px Manrope,sans-serif;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline-offset:3px}
+select option{background:var(--bg2);color:var(--text)}
+#result{margin-top:18px}
+.res-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.res-top .big{font-size:clamp(38px,6vw,52px);color:var(--mango);text-shadow:0 0 40px rgba(255,179,71,.45)}
+.pill{font:800 12px Manrope,sans-serif;padding:6px 12px;border-radius:20px}
+.ok{background:rgba(47,224,208,.18);color:var(--teal)}.ko{background:rgba(255,107,74,.2);color:#ff9a80}
+.gauge{height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin:12px 0 14px;overflow:hidden}
+.gauge i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--mango));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.gauge i.over{background:linear-gradient(90deg,var(--mango),var(--coral))}
+.line{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:6px}
+.line b{color:var(--teal)}
+.day1{margin-top:14px;font:800 14px "Bricolage Grotesque",sans-serif}
+.lock{position:relative;margin-top:8px}
+.lock .line{filter:blur(5px);user-select:none}
+.lock a{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:14px;text-decoration:none;text-shadow:0 2px 10px #000}
+.note{margin-top:12px;font-size:12px;color:var(--mute)}
+
+/* Étapes */
+.steps{list-style:none;margin-top:56px;position:relative;display:grid;gap:34px}
+.steps::before{content:"";position:absolute;left:25px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--teal),var(--coral))}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:22px;align-items:start}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 20px "Bricolage Grotesque",sans-serif;background:var(--bg2);border:2px solid var(--teal);box-shadow:0 0 28px rgba(47,224,208,.5)}
+.steps h3{font-size:clamp(22px,3vw,30px)}
+.steps p{color:var(--mute);margin-top:6px;max-width:56ch}
+
+.alt{background:linear-gradient(180deg,transparent,rgba(47,224,208,.07),transparent)}
+dl{margin-top:48px;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+dl div:hover{background:linear-gradient(90deg,rgba(47,224,208,.13),transparent);padding-left:14px}
+dt{font:800 clamp(20px,2.6vw,28px) "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+dd{color:var(--mute)}
+
+/* Explorateur de destinations */
+.explore{margin-top:44px;background:var(--glass);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);position:relative;overflow:hidden}
+.explore::before{content:"";position:absolute;width:520px;height:520px;right:-170px;top:-210px;background:radial-gradient(circle,rgba(255,107,74,.25),transparent 65%);pointer-events:none}
+.ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;position:relative}
+.ex-top .big{font-size:clamp(48px,8vw,92px);color:var(--mango);text-shadow:0 0 60px rgba(255,179,71,.5)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;margin:26px 0 8px;background:linear-gradient(90deg,var(--coral) var(--p,30%),rgba(255,255,255,.12) var(--p,30%));outline-offset:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--coral);box-shadow:0 0 24px rgba(255,107,74,.9);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--coral);box-shadow:0 0 24px rgba(255,107,74,.9);cursor:grab}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative}
+.chip{padding:10px 16px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700;font-size:14px;transition:all .3s}
+.chip small{color:var(--mute);margin-left:8px;font-weight:700}
+.chip.in{border-color:var(--teal);background:rgba(47,224,208,.14);box-shadow:0 0 22px rgba(47,224,208,.25)}
+.chip.in small{color:var(--teal)}
+.chip:not(.in){opacity:.38}
+.fine{font-size:13px;color:var(--mute);margin-top:18px;max-width:62ch;position:relative}
+
+/* Tarifs : billets */
+.tix{margin-top:52px;display:grid;gap:22px;align-items:stretch}
+.t{border-radius:28px;padding:28px;border:1px solid var(--line);background:var(--glass);display:flex;flex-direction:column;position:relative}
+.t h3{font-size:26px}.t .d{color:var(--mute);font-size:14px;margin-top:6px;min-height:42px}
+.t .p{font:800 54px "Bricolage Grotesque",sans-serif;margin:16px 0 4px}.t .p small{font:700 14px Manrope,sans-serif;color:var(--mute);margin-left:6px}
+.t ul{list-style:none;margin:18px 0 24px;display:grid;gap:9px;font-size:14px;font-weight:700;flex:1}
+.t li::before{content:"✓ ";color:var(--teal)}
+.t.biz{background:linear-gradient(180deg,rgba(255,107,74,.22),rgba(6,32,46,.8));border-color:rgba(255,160,120,.5);box-shadow:0 30px 80px rgba(255,107,74,.25)}
+.t.first{border-color:rgba(255,179,71,.6)}
+.tag{position:absolute;top:18px;right:18px;font:800 11px Manrope,sans-serif;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.14)}
+
+details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq{margin-top:44px;max-width:780px}
+summary{cursor:pointer;font:800 clamp(18px,2.4vw,22px) "Bricolage Grotesque",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mango);font-size:28px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:12px;max-width:62ch}
+
+.final{text-align:center;overflow:hidden;background:radial-gradient(55% 70% at 50% 100%,rgba(255,107,74,.5),transparent 70%),radial-gradient(40% 40% at 50% 0%,rgba(47,224,208,.14),transparent 70%)}
+.final h2{margin:0 auto;max-width:14ch;font-size:clamp(38px,6.5vw,76px)}
+.final .lead{margin-inline:auto}
+form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+form input{flex:1 1 280px;max-width:380px;padding:15px 20px;border-radius:16px}
+#msg{min-height:26px;margin-top:16px;font-weight:700;color:var(--teal)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--bg2);border:1px solid var(--line);padding:14px 22px;border-radius:16px;font-weight:700;z-index:90;transition:all .35s;max-width:90%;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer nav{position:static;background:none;backdrop-filter:none;display:flex;gap:20px;flex-wrap:wrap}
+footer nav a{text-decoration:none}footer nav a:hover{color:var(--text)}
+.legal{width:100%;font-size:12px;opacity:.8}
+
+@media(min-width:900px){
+ .hero .wrap{grid-template-columns:1.1fr .9fr}
+ .tix{grid-template-columns:1fr 1.1fr 1fr}
+ .t.biz{transform:scale(1.04)}
+}
+@media(max-width:720px){
+ dl div{grid-template-columns:1fr;gap:6px}
+ .link.hide{display:none}
+ .palm{opacity:.7}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="palm" viewBox="0 0 200 300"><path d="M96 300C106 220 94 150 108 82" stroke="#021016" stroke-width="9" fill="none"/><path d="M108 82C60 40 20 60 0 104 40 72 70 72 108 82ZM108 82C70 20 30 10 5 32 45 36 80 52 108 82ZM108 82C110 20 140 0 190 12 150 26 125 46 108 82ZM108 82C150 50 190 70 200 112 165 86 135 82 108 82ZM108 82C90 50 78 20 90 0 100 30 108 56 108 82Z"/></symbol></svg>
+
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><i>✈</i>Budgetrip</a>
+  <div class="nav-r">
+   <a class="link hide" href="#start">Se connecter</a>
+   <a class="btn sm" href="#top">Générer mon plan</a>
+  </div>
+ </div>
+</nav>
+
+<main id="top">
+ <header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="sun"></div><div class="sea"></div>
+  <svg class="palm l" aria-hidden="true"><use href="#palm"/></svg>
+  <svg class="palm r" aria-hidden="true"><use href="#palm"/></svg>
+  <div class="wrap">
+   <div>
+    <h1>Ton voyage, au prix que tu fixes.<span>Zéro mauvaise surprise.</span></h1>
+    <p class="lead">Choisis ta destination, donne ton budget : Budgetrip chiffre tout le voyage, jour par jour, poste par poste.</p>
+    <div class="cta-row">
+     <a class="btn" href="#country" id="goPlan">Générer mon aperçu</a>
+     <a class="btn ghost" href="#explorer">Où partir avec mon budget ?</a>
+    </div>
+    <div class="checks"><span><b>✓</b> Aperçu gratuit</span><span><b>✓</b> Tous les pays du monde</span><span><b>✓</b> Prix indicatifs signalés</span></div>
+   </div>
+   <div class="plan">
+    <h3>Ta carte d’embarquement <small>30 secondes</small></h3>
+    <div class="f">
+     <div><label for="country">Destination</label><select id="country"></select></div>
+     <div class="f2">
+      <div><label for="budget">Budget total (€)</label><input type="number" id="budget" value="1200" min="100" step="50"></div>
+      <div><label for="days">Nombre de jours</label><input type="number" id="days" value="5" min="1" max="60"></div>
+     </div>
+     <div class="f2">
+      <div><label for="trav">Voyageurs</label><select id="trav"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div><label for="style">Classe</label><select id="style"><option value=".75">Économie</option><option value="1" selected>Business</option><option value="1.8">Première classe</option></select></div>
+     </div>
+     <button class="btn full" id="gen" type="button">✈ Générer mon aperçu</button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+   </div>
+  </div>
+ </header>
+
+ <section>
+  <div class="wrap">
+   <h2>Quatre étapes pour décoller.</h2>
+   <ol class="steps">
+    <li><span class="num">1</span><div><h3>Choisis ta destination</h3><p>N’importe quel pays du monde, avec ta durée et le nombre de voyageurs.</p></div></li>
+    <li><span class="num">2</span><div><h3>Fixe ton budget</h3><p>Tu dis combien tu veux dépenser. Budgetrip te dit si ça passe, et de combien.</p></div></li>
+    <li><span class="num">3</span><div><h3>Reçois ton plan chiffré</h3><p>Hébergement, repas, transports, activités : chaque ligne a son prix indicatif.</p></div></li>
+    <li><span class="num">4</span><div><h3>Ajuste et pars</h3><p>Tu modifies une ligne, le total se recalcule. Tu partages le plan à tes compagnons de voyage.</p></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="alt">
+  <div class="wrap">
+   <h2>Tout pour partir l’esprit léger.</h2>
+   <dl>
+    <div><dt>Plan jour par jour</dt><dd>Chaque journée détaillée, avec le coût de chaque ligne.</dd></div>
+    <div><dt>Budget poste par poste</dt><dd>Hébergement, nourriture, transports, activités et imprévus.</dd></div>
+    <div><dt>Alerte de dépassement</dt><dd>Tu vois tout de suite quand le total dépasse ce que tu t’es fixé.</dd></div>
+    <div><dt>PDF et lien de partage</dt><dd>Envoie ton plan à ceux qui partent avec toi.</dd></div>
+    <div><dt>Sauvegarde dans « Mes plans »</dt><dd>Tous tes voyages au même endroit, prêts à être repris.</dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <section id="explorer">
+  <div class="wrap">
+   <h2>Où partir avec ton budget ?</h2>
+   <p class="lead">Bouge le curseur : les destinations dans ton budget s’allument.</p>
+   <div class="explore">
+    <div class="ex-top"><div class="big" id="exBudget">1 200 €</div><span class="note" style="margin:0">pour 7 jours, 2 voyageurs, classe Business, hors vol</span></div>
+    <input id="exRange" type="range" min="300" max="6000" step="50" value="1200" aria-label="Budget">
+    <div class="chips" id="chips"></div>
+    <p class="fine">Estimations indicatives basées sur un coût de la vie moyen par pays. Les vrais prix varient selon la saison et le lieu.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="alt" id="tarifs">
+  <div class="wrap">
+   <h2>Économie, Business ou Première.</h2>
+   <p class="lead">Paiement unique, sans abonnement.</p>
+   <div class="tix">
+    <div class="t">
+     <h3>Économie</h3><div class="d">Pour découvrir : le premier jour et le budget total.</div>
+     <div class="p">2 €<small>le plan</small></div>
+     <ul><li>1 jour complet, chiffré</li><li>Budget total du voyage</li><li>Compte e-mail ou Google</li><li>Sauvegarde dans « Mes plans »</li></ul>
+     <button class="btn ghost full" data-pay="Économie à 2 €">Générer mon aperçu</button>
+    </div>
+    <div class="t biz">
+     <span class="tag">Recommandé</span>
+     <h3>Business</h3><div class="d">Un voyage entier, débloqué et modifiable, sans abonnement.</div>
+     <div class="p">6 €<small>par plan</small></div>
+     <ul><li>Tous les jours, toutes les lignes</li><li>PDF et lien de partage</li><li>Édition et recalcul en direct</li><li>Détail par poste et graphique</li><li>Alerte de dépassement</li></ul>
+     <button class="btn full" data-pay="Business à 6 € par plan">Débloquer un plan</button>
+    </div>
+    <div class="t first">
+     <span class="tag">Offre de lancement</span>
+     <h3>Première</h3><div class="d">Tous tes voyages, pour toujours.</div>
+     <div class="p">19 €<small>à vie</small></div>
+     <ul><li>Plans complets illimités</li><li>Tout le mode Business, à vie</li><li>Les nouveautés en premier</li></ul>
+     <button class="btn ghost full" data-pay="Première à 19 € à vie">Prendre ma place</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Mesdames et messieurs, vos questions.</h2>
+   <div class="faq">
+    <details><summary>Que contient l’aperçu gratuit ?</summary><p>Le budget total estimé de ton voyage et le premier jour détaillé, ligne par ligne.</p></details>
+    <details><summary>Les prix sont-ils exacts ?</summary><p>Ce sont des prix indicatifs, toujours signalés comme tels. Ils servent à viser juste, pas à remplacer une réservation.</p></details>
+    <details><summary>Les vols sont-ils inclus ?</summary><p>Pas dans l’estimation actuelle : elle couvre le séjour sur place. Prévois le billet d’avion en plus.</p></details>
+    <details><summary>Y a-t-il un abonnement ?</summary><p>Non. Tu paies une fois par plan, ou une seule fois à vie avec l’offre Première.</p></details>
+    <details><summary>Je peux modifier mon plan ?</summary><p>Oui avec le mode Business : tu changes une ligne et le total se recalcule.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="final" id="start">
+  <div class="wrap">
+   <h2>Bon voyage.</h2>
+   <p class="lead">Ton aperçu est gratuit. Laisse ton e-mail pour retrouver tes plans.</p>
+   <form id="form">
+    <input type="email" id="email" placeholder="ton@email.com" aria-label="Ton adresse e-mail" required>
+    <button class="btn" type="submit">Embarquer maintenant</button>
+   </form>
+   <p id="msg" role="status"></p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="#top"><i>✈</i>Budgetrip</a>
+  <nav><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a><a href="#">Cookies</a></nav>
+  <p class="legal">© <span id="yr">2026</span> Budgetrip. Estimations indicatives, sans valeur contractuelle.</p>
+ </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var eur=function(v){return Math.round(v).toLocaleString('fr-FR')+' €'};
+ $('yr').textContent=new Date().getFullYear();
+ var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},4200)}
+
+ /* Pays du monde et niveaux de prix (par personne et par jour, indicatif) */
+ var codes="AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW".split(' ');
+ var cheap='IN NP VN KH LA TH ID PH MA EG TN BO PE CO GE AL BA MK LK BD PK KE TZ UG RW SN GH JO TR MX GT NI HN BG RO'.split(' ');
+ var high='CH NO IS DK SE FI JP SG AU NZ US CA GB IE LU AE QA MC LI MV BS BB'.split(' ');
+ var tier=function(c){return cheap.indexOf(c)>-1?45:high.indexOf(c)>-1?210:105};
+ var names=new Intl.DisplayNames(['fr'],{type:'region'});
+ var list=codes.map(function(c){return{c:c,n:names.of(c)}}).sort(function(a,b){return a.n.localeCompare(b.n,'fr')});
+ $('country').innerHTML='<option value="">Choisis un pays</option>'+list.map(function(x){return '<option value="'+x.c+'">'+x.n+'</option>'}).join('');
+
+ /* Planificateur */
+ var split=[['Hébergement',.4],['Nourriture',.25],['Transports sur place',.15],['Activités',.15],['Imprévus',.05]];
+ function gen(){
+  var c=$('country').value;
+  if(!c){toast('Choisis d’abord une destination.');$('country').focus();return}
+  var b=+$('budget').value||0,d=Math.max(1,Math.min(60,+$('days').value||1)),n=+$('trav').value,m=+$('style').value;
+  var day=tier(c)*n*m,est=day*d,diff=b-est,pct=Math.min(100,est/Math.max(b,1)*100);
+  var h='<div class="res-top"><div><label>'+names.of(c)+' · '+d+' j · '+n+' voy.</label><div class="big">'+eur(est)+'</div></div>'
+   +'<span class="pill '+(diff>=0?'ok':'ko')+'">'+(diff>=0?'Dans le budget, marge '+eur(diff):'Il manque '+eur(-diff))+'</span></div>'
+   +'<div class="gauge"><i class="'+(diff<0?'over':'')+'" style="width:0"></i></div>';
+  h+=split.map(function(s){return '<div class="line"><span>'+s[0]+'</span><b>'+eur(est*s[1])+'</b></div>'}).join('');
+  h+='<div class="day1">Jour 1, offert</div>';
+  h+=[['Hébergement, 1 nuit',.4],['Repas',.25],['Transports',.15],['Activité',.15]].map(function(s){return '<div class="line"><span>'+s[0]+'</span><b>'+eur(day*s[1])+'</b></div>'}).join('');
+  if(d>1)h+='<div class="lock"><div class="line"><span>Jour 2</span><b>000 €</b></div><div class="line"><span>Jours 3 à '+d+'</span><b>000 €</b></div><a href="#tarifs">🔒 Débloquer le plan complet, 6 €</a></div>';
+  h+='<p class="note">Prix indicatifs, hors vol aller-retour.</p>';
+  $('result').innerHTML=h;
+  setTimeout(function(){var g=document.querySelector('.gauge i');if(g)g.style.width=pct+'%'},60);
+ }
+ $('gen').addEventListener('click',gen);
+
+ /* Explorateur : destinations dans le budget (7 jours, 2 voyageurs, confort) */
+ var pop='VN ID TH MA PT ES GR IT HR TR MX EG JP US IS CH'.split(' ');
+ var items=pop.map(function(c){return{c:c,cost:tier(c)*2*7}}).sort(function(a,b){return a.cost-b.cost});
+ $('chips').innerHTML=items.map(function(x){return '<span class="chip" data-c="'+x.cost+'">'+names.of(x.c)+'<small>'+eur(x.cost)+'</small></span>'}).join('');
+ var rg=$('exRange');
+ function ex(){
+  var v=+rg.value;$('exBudget').textContent=eur(v);
+  rg.style.setProperty('--p',((v-rg.min)/(rg.max-rg.min)*100)+'%');
+  document.querySelectorAll('.chip').forEach(function(ch){ch.classList.toggle('in',+ch.dataset.c<=v)});
+ }
+ rg.addEventListener('input',ex);ex();
+
+ /* Boutons d'offres : à brancher sur ton service de paiement (Stripe, Whop...) */
+ document.querySelectorAll('[data-pay]').forEach(function(b){b.addEventListener('click',function(){
+  toast('Offre choisie : '+b.dataset.pay+'. Le paiement sera branché ici.');
+  // TODO : rediriger vers la page de paiement
+ })});
+
+ /* Formulaire : à brancher sur ton service d'e-mails */
+ $('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!$('email').value.trim())return;
+  // TODO : envoyer l’adresse à ton service (Supabase, Brevo...)
+  $('msg').textContent='Merci, c’est noté.';this.reset();
+ });
+
+ /* Ciel : étoiles, nuages et avion */
+ var cv=$('fx'),ctx=cv.getContext('2d'),W,H,mx=0,my=0,dpr=Math.min(devicePixelRatio||1,2),stars=[],clouds=[];
+ function size(){var r=cv.parentElement.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+ size();addEventListener('resize',size);
+ addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ for(var i=0;i<70;i++)stars.push({x:Math.random(),y:Math.random()*.5,r:Math.random()*1.4+.3,p:Math.random()*6.3});
+ for(var j=0;j<6;j++)clouds.push({x:Math.random(),y:.12+Math.random()*.38,w:140+Math.random()*220,v:.00004+Math.random()*.00007,a:.08+Math.random()*.12});
+ function drawPlane(x,y,s,tilt){
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(s,s);
+  ctx.shadowColor='rgba(255,170,100,.55)';ctx.shadowBlur=30;
+  ctx.fillStyle='#eafcf8';ctx.beginPath();ctx.ellipse(0,0,92,14,0,0,7);ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#ff6b4a';ctx.beginPath();ctx.moveTo(-70,-6);ctx.lineTo(-94,-42);ctx.lineTo(-76,-42);ctx.lineTo(-46,-8);ctx.fill();
+  ctx.fillStyle='#bfe8e4';ctx.beginPath();ctx.moveTo(-6,4);ctx.lineTo(-48,38);ctx.lineTo(-24,38);ctx.lineTo(30,6);ctx.fill();
+  ctx.fillStyle='#8fcfca';ctx.beginPath();ctx.ellipse(-8,16,18,6,.3,0,7);ctx.fill();
+  ctx.fillStyle='#0a3a45';for(var k=0;k<9;k++)ctx.fillRect(-52+k*11,-6,5,5);
+  ctx.beginPath();ctx.moveTo(70,-8);ctx.quadraticCurveTo(86,-8,90,-2);ctx.lineTo(70,-2);ctx.fill();
+  ctx.restore();
+ }
+ function frame(t){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(function(s){ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t/1200+s.p));ctx.fillStyle='#eafcf8';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill()});
+  clouds.forEach(function(c){if(!reduce){c.x+=c.v*16;if(c.x>1.3)c.x=-.3}
+   var g=ctx.createRadialGradient(c.x*W,c.y*H,0,c.x*W,c.y*H,c.w);g.addColorStop(0,'rgba(255,190,150,'+c.a+')');g.addColorStop(1,'rgba(255,190,150,0)');
+   ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(c.x*W,c.y*H,c.w,c.w*.22,0,0,7);ctx.fill()});
+  var sc=Math.max(.55,Math.min(1.25,W/1100)),span=W+520,px=reduce?W*.42:((t*.05)%span)-260,py=H*.24+Math.sin(t/1800)*18+my*20;
+  var tilt=-.09+Math.cos(t/1800)*.025+mx*.06;
+  var tr=ctx.createLinearGradient(px-420*sc,0,px-80*sc,0);tr.addColorStop(0,'rgba(255,255,255,0)');tr.addColorStop(1,'rgba(255,230,210,.5)');
+  ctx.globalAlpha=1;ctx.strokeStyle=tr;ctx.lineWidth=3;ctx.setLineDash([14,10]);ctx.beginPath();ctx.moveTo(px-420*sc,py+40*sc*Math.sin(tilt)*-1+8);ctx.lineTo(px-80*sc,py+3);ctx.stroke();ctx.setLineDash([]);
+  drawPlane(px,py,sc,tilt);
+  if(!reduce)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
